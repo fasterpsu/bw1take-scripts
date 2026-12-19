@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090d1a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>BW 1Take Mobile Script & Teleprompter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700;800&family=Sarabun:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090d1a;
+      --surface: #12192e;
+      --card: #18223d;
+      --card-done: rgba(24, 34, 61, 0.42);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f8fafc;
+      --muted: #9fb0d6;
+      --gold: #ffe600;
+      --gold-bg: rgba(255, 230, 0, 0.15);
+      --cyan: #38bdf8;
+      --cyan-bg: rgba(56, 189, 248, 0.15);
+      --purple: #c084fc;
+      --purple-bg: rgba(192, 132, 252, 0.16);
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.16);
+      --orange: #fb923c;
+      --orange-bg: rgba(251, 146, 60, 0.16);
+      --script-size: 21px;
+    }
+
+    body.light-mode {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --card: #ffffff;
+      --card-done: #e9eef8;
+      --border: rgba(15, 23, 42, 0.13);
+      --text: #0f172a;
+      --muted: #475569;
+      --gold: #b45309;
+      --gold-bg: #fef3c7;
+      --cyan: #0369a1;
+      --cyan-bg: #e0f2fe;
+      --purple: #7e22ce;
+      --purple-bg: #f3e8ff;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --orange: #c2410c;
+      --orange-bg: #ffedd5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 120px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    h1, h2, h3, button, .font-head {
+      font-family: 'Prompt', sans-serif;
+    }
+
+    /* Eye-level camera reading line when auto-scroll is active */
+    .eye-guide {
+      display: none;
+      position: fixed;
+      top: 30%;
+      left: 0;
+      right: 0;
+      height: 58px;
+      border-top: 2px dashed rgba(255, 230, 0, 0.65);
+      border-bottom: 2px dashed rgba(255, 230, 0, 0.65);
+      background: rgba(255, 230, 0, 0.05);
+      pointer-events: none;
+      z-index: 40;
+    }
+    body.scrolling .eye-guide { display: block; }
+
+    /* Sticky Mobile Header */
+    .sticky-top {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px 8px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      max-width: 820px;
+      margin: 0 auto 8px;
+    }
+    .app-title {
+      font-family: 'Prompt', sans-serif;
+      font-weight: 800;
+      font-size: 15.5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .app-title span { color: var(--gold); }
+
+    .tool-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .icon-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .icon-btn:active { transform: scale(0.96); }
+
+    /* Search + SKU Horizontal Chips */
+    .sku-bar-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .search-input {
+      flex: 1;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--gold); }
+
+    .sku-strip {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .sku-strip::-webkit-scrollbar { display: none; }
+
+    .sku-chip {
+      flex-shrink: 0;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+    .sku-chip.active {
+      background: #ffe600;
+      color: #090d1a;
+      border-color: #ffe600;
+      box-shadow: 0 3px 12px rgba(255, 230, 0, 0.35);
+    }
+    .sku-chip.finished:not(.active) {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    /* Main Content Container */
+    .main-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 12px;
+    }
+
+    /* Product Summary Banner */
+    .prod-hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .prod-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .sku-tag {
+      display: inline-block;
+      background: var(--gold-bg);
+      color: var(--gold);
+      font-family: 'Prompt', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 3px 10px;
+      border-radius: 8px;
+      margin-bottom: 4px;
+    }
+    .prod-name {
+      font-size: 18.5px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .prod-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
+    .meta-pill {
+      font-family: 'Prompt', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--cyan-bg);
+      color: var(--cyan);
+    }
+    .prop-box {
+      background: var(--orange-bg);
+      color: var(--orange);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    /* Progress & Section Filter Tabs */
+    .prog-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .prog-track {
+      flex: 1;
+      height: 9px;
+      background: rgba(128, 128, 128, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #eab308, #22c55e);
+      transition: width 0.2s;
+    }
+    .prog-label {
+      font-family: 'Prompt', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin-bottom: 14px;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .filter-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 1;
+      min-width: fit-content;
+      padding: 8px 11px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+    .tab-btn.active {
+      background: var(--cyan-bg);
+      color: var(--cyan);
+      border-color: var(--cyan);
+    }
+
+    /* Reminder Strip */
+    .rule-strip {
+      font-family: 'Prompt', sans-serif;
+      font-size: 12.5px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      padding: 8px 12px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .rule-strip strong { color: var(--gold); }
+
+    /* Section Divider */
+    .sec-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 0 10px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-family: 'Prompt', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .sec-hook { background: var(--gold-bg); color: var(--gold); }
+    .sec-usp  { background: var(--cyan-bg); color: var(--cyan); }
+    .sec-cta  { background: var(--green-bg); color: var(--green); }
+
+    .usp-group-title {
+      font-family: 'Prompt', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--purple);
+      margin: 14px 4px 8px;
+    }
+
+    /* Sentence Card (Big Teleprompter Tap Target) */
+    .line-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 15px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s, background 0.2s;
+      position: relative;
+    }
+    .line-card:active { transform: scale(0.99); }
+    .line-card.done {
+      background: var(--card-done);
+      opacity: 0.48;
+      border-color: rgba(34, 197, 94, 0.4);
+    }
+    .line-card.done .spoken-text {
+      text-decoration: line-through;
+    }
+
+    .line-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+    .line-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .l-badge {
+      font-family: 'Prompt', sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .lb-hook { background: var(--gold-bg); color: var(--gold); }
+    .lb-brand { background: #ef4444; color: #fff; }
+    .lb-spec { background: var(--cyan-bg); color: var(--cyan); }
+    .lb-lead { background: var(--purple-bg); color: var(--purple); }
+    .lb-cta  { background: var(--green-bg); color: var(--green); }
+
+    .pause-cue {
+      font-family: 'Prompt', sans-serif;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .action-cue {
+      display: inline-block;
+      background: var(--orange-bg);
+      color: var(--orange);
+      font-family: 'Prompt', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 7px;
+    }
+
+    .spoken-text {
+      font-size: var(--script-size);
+      font-weight: 600;
+      line-height: 1.5;
+      letter-spacing: 0.1px;
+    }
+
+    /* Floating Bottom Teleprompter Control Bar */
+    .bottom-dock {
+      position: fixed;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      max-width: 796px;
+      margin: 0 auto;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+    .play-btn {
+      background: #ffe600;
+      color: #090d1a;
+      border: none;
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .play-btn.playing {
+      background: #f43f5e;
+      color: #fff;
+    }
+    .speed-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      font-family: 'Prompt', sans-serif;
+      font-size: 12.5px;
+    }
+    .speed-wrap input[type="range"] {
+      flex: 1;
+      accent-color: #ffe600;
+    }
+    .dock-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="eye-guide"></div>
+
+  <!-- Top Sticky Selector -->
+  <header class="sticky-top">
+    <div class="header-row">
+      <div class="app-title">🎬 BW 1Take <span>Teleprompter</span></div>
+      <div class="tool-btns">
+        <button class="icon-btn" onclick="changeFont(-2)" title="ลดขนาดตัวอักษร">A-</button>
+        <button class="icon-btn" onclick="changeFont(2)" title="เพิ่มขนาดตัวอักษร">A+</button>
+        <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" title="สลับโหมดกลางแจ้ง/มืด">☀️</button>
+      </div>
+    </div>
+
+    <div class="sku-bar-wrap">
+      <div class="search-row">
+        <input type="search" id="searchInput" class="search-input" placeholder="🔍 ค้นหารหัส (เช่น AM00, KJ01, SM19) หรือชื่อสินค้า..." oninput="renderSkuStrip()" />
+      </div>
+      <div class="sku-strip" id="skuStrip"></div>
+    </div>
+  </header>
+
+  <!-- Main Script Content -->
+  <main class="main-wrap">
+    <div id="productContainer"></div>
+  </main>
+
+  <!-- Bottom Auto-Scroll Teleprompter Dock -->
+  <div class="bottom-dock">
+    <button class="play-btn" id="playBtn" onclick="toggleScroll()">▶️ ไหลบท</button>
+    <div class="speed-wrap">
+      <span>ความเร็ว</span>
+      <input type="range" id="speedRange" min="1" max="10" value="4" oninput="updateSpeedLabel()" />
+      <span id="speedVal">4</span>
+    </div>
+    <button class="dock-btn" onclick="resetCurrentSku()">↺ รีเซ็ต</button>
+  </div>
+
+  <!-- External Modular Script Catalog -->
+  <script src="./scripts-data.js"></script>
+  <script>
+    const STORAGE_KEY = 'bw1take_prompter_v55';
+    let state = loadState();
+    let activeSku = '';
+    let activeFilter = 'all';
+    let isScrolling = false;
+    let scrollRaf = null;
+    let scrollAccum = 0;
+
+    function loadState() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { doneMap: {}, finishedSkus: {}, fontSize: 21, light: false };
+      } catch (e) {
+        return { doneMap: {}, finishedSkus: {}, fontSize: 21, light: false };
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function getCatalog() {
+      return Array.isArray(window.BW1TAKE_SCRIPTS) ? window.BW1TAKE_SCRIPTS : [];
+    }
+
+    function initApp() {
+      document.documentElement.style.setProperty('--script-size', (state.fontSize || 21) + 'px');
+      if (state.light) {
+        document.body.classList.add('light-mode');
+        document.getElementById('themeBtn').textContent = '🌙';
+      }
+      const catalog = getCatalog();
+      if (!catalog.length) {
+        document.getElementById('productContainer').innerHTML = '<div class="prod-hero">ไม่พบข้อมูลใน scripts-data.js</div>';
+        return;
+      }
+      const hashSku = (location.hash || '').replace('#', '').trim().toUpperCase();
+      const found = catalog.find(x => x.sku === hashSku);
+      activeSku = found ? found.sku : catalog[0].sku;
+      renderSkuStrip();
+      renderProduct();
+    }
+
+    function selectSku(sku) {
+      stopScroll();
+      activeSku = sku;
+      history.replaceState(null, '', '#' + sku);
+      renderSkuStrip();
+      renderProduct();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderSkuStrip() {
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const catalog = getCatalog().filter(item =>
+        !q || item.sku.toLowerCase().includes(q) || item.name.toLowerCase().includes(q) || (item.category || '').toLowerCase().includes(q)
+      );
+      const strip = document.getElementById('skuStrip');
+      strip.innerHTML = catalog.map(item => {
+        const doneArr = state.doneMap[item.sku] || [];
+        const isFin = state.finishedSkus[item.sku] || doneArr.length >= 33;
+        const cls = ['sku-chip', item.sku === activeSku ? 'active' : '', isFin ? 'finished' : ''].filter(Boolean).join(' ');
+        return `<button class="${cls}" onclick="selectSku('${item.sku}')">${isFin ? '✓ ' : ''}${item.sku}</button>`;
+      }).join('');
+    }
+
+    function setFilter(f) {
+      activeFilter = f;
+      renderProduct();
+    }
+
+    function toggleLine(lineId) {
+      if (!state.doneMap[activeSku]) state.doneMap[activeSku] = [];
+      const arr = state.doneMap[activeSku];
+      const idx = arr.indexOf(lineId);
+      if (idx >= 0) arr.splice(idx, 1);
+      else arr.push(lineId);
+      saveState();
+      const card = document.querySelector(`[data-line="${lineId}"]`);
+      if (card) card.classList.toggle('done', idx < 0);
+      updateProgressOnly();
+      renderSkuStrip();
+    }
+
+    function toggleFinishSku() {
+      state.finishedSkus[activeSku] = !state.finishedSkus[activeSku];
+      saveState();
+      renderSkuStrip();
+      renderProduct();
+    }
+
+    function resetCurrentSku() {
+      stopScroll();
+      state.doneMap[activeSku] = [];
+      state.finishedSkus[activeSku] = false;
+      saveState();
+      renderSkuStrip();
+      renderProduct();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateProgressOnly() {
+      const doneCount = (state.doneMap[activeSku] || []).length;
+      const pct = Math.min(100, Math.round((doneCount / 33) * 100));
+      const fill = document.getElementById('skuProgFill');
+      const lbl = document.getElementById('skuProgLabel');
+      if (fill) fill.style.width = pct + '%';
+      if (lbl) lbl.textContent = `พูดแล้ว ${doneCount}/33 (${pct}%)`;
+    }
+
+    function renderProduct() {
+      const item = getCatalog().find(x => x.sku === activeSku);
+      if (!item) return;
+      const doneSet = new Set(state.doneMap[activeSku] || []);
+      const doneCount = doneSet.size;
+      const pct = Math.min(100, Math.round((doneCount / 33) * 100));
+      const isFin = Boolean(state.finishedSkus[activeSku]);
+
+      let html = `
+        <section class="prod-hero">
+          <div class="prod-top">
+            <div>
+              <span class="sku-tag">${item.sku} · สูตร 8 · 6×3 · 7 (3.5 นาที)</span>
+              <h1 class="prod-name">${item.name}</h1>
+            </div>
+            <button class="icon-btn" style="${isFin ? 'border-color:var(--green);color:var(--green);' : ''}" onclick="toggleFinishSku()">
+              ${isFin ? '✅ ถ่ายจบแล้ว' : '⬜ มาร์คถ่ายจบ'}
+            </button>
+          </div>
+          <div class="prod-meta">
+            ${item.brand ? `<span class="meta-pill">🏷️ แบรนด์: ${item.brand} (พูดเฉพาะ H7–H8)</span>` : ''}
+            <span class="meta-pill">📦 ${item.category}</span>
+            <span class="meta-pill">✨ ${item.badge}</span>
+          </div>
+          <div class="prop-box">🎥 ท่าถือของหน้ากล้อง: ${item.propTip}</div>
+          <div class="prog-row">
+            <div class="prog-track"><div class="prog-fill" id="skuProgFill" style="width:${pct}%"></div></div>
+            <div class="prog-label" id="skuProgLabel">พูดแล้ว ${doneCount}/33 (${pct}%)</div>
+          </div>
+        </section>
+
+        <div class="filter-tabs">
+          <button class="tab-btn ${activeFilter==='all'?'active':''}" onclick="setFilter('all')">ทั้งหมด (33)</button>
+          <button class="tab-btn ${activeFilter==='hook'?'active':''}" onclick="setFilter('hook')">1. Hook (8)</button>
+          <button class="tab-btn ${activeFilter==='usp'?'active':''}" onclick="setFilter('usp')">2. จุดขาย 6×3 (18)</button>
+          <button class="tab-btn ${activeFilter==='cta'?'active':''}" onclick="setFilter('cta')">3. CTA (7)</button>
+        </div>
+
+        <div class="rule-strip">
+          ⏱️ จบทุกประโยค <strong>หุบปากเงียบ 1 วิ</strong> · พูดผิดให้ <strong>หยุด 0.8 วิ → “เอาใหม่” → หยุด 1.2 วิ</strong> · แตะการ์ดเพื่อขีดฆ่าท่อนที่พูดแล้ว
+        </div>
+      `;
+
+      // 1. HOOKS
+      if (activeFilter === 'all' || activeFilter === 'hook') {
+        html += `<div class="sec-banner sec-hook"><span>⚡ ช่วงที่ 1: PURE HOOK (8 ประโยค · ~45 วิ)</span><span>ห้ามพูดตะกร้า!</span></div>`;
+        item.hooks.forEach((h, idx) => {
+          const lid = `H${idx + 1}`;
+          const isDone = doneSet.has(lid);
+          html += `
+            <div class="line-card ${isDone ? 'done' : ''}" data-line="${lid}" onclick="toggleLine('${lid}')">
+              <div class="line-header">
+                <div class="line-badges">
+                  <span class="l-badge lb-hook">H${idx + 1} · ${h.cat}</span>
+                  ${h.brand ? `<span class="l-badge lb-brand">🏷️ พูดชื่อแบรนด์</span>` : ''}
+                </div>
+                <span class="pause-cue">⏸ จบแล้วเงียบ 1 วิ</span>
+              </div>
+              <div class="spoken-text">“${h.text}”</div>
+            </div>
+          `;
+        });
+      }
+
+      // 2. USPs (6 x 3 = 18)
+      if (activeFilter === 'all' || activeFilter === 'usp') {
+        html += `<div class="sec-banner sec-usp"><span>💎 ช่วงที่ 2: จุดขาย 6 ข้อ × 3 แบบ (18 ประโยค)</span><span>ห้ามแบรนด์/ตะกร้า</span></div>`;
+        item.usps.forEach((u, uidx) => {
+          html += `<div class="usp-group-title">📌 ${u.title}</div>`;
+          u.variants.forEach((v, vidx) => {
+            const lid = `B${uidx + 1}_${vidx + 1}`;
+            const isDone = doneSet.has(lid);
+            const isLead = v.type.includes('⭐');
+            html += `
+              <div class="line-card ${isDone ? 'done' : ''}" data-line="${lid}" onclick="toggleLine('${lid}')">
+                <div class="line-header">
+                  <div class="line-badges">
+                    <span class="l-badge ${isLead ? 'lb-lead' : 'lb-spec'}">ข้อ ${uidx + 1}.${vidx + 1} · ${v.type}</span>
+                  </div>
+                  <span class="pause-cue">⏸ เงียบ 1 วิ</span>
+                </div>
+                ${v.action ? `<div class="action-cue">🎬 ท่าทาง: ${v.action}</div>` : ''}
+                <div class="spoken-text">“${v.text}”</div>
+              </div>
+            `;
+          });
+        });
+      }
+
+      // 3. CTAs (7)
+      if (activeFilter === 'all' || activeFilter === 'cta') {
+        const ctaLabels = ['เลือกสี/ขนาด', 'โปรจำกัดเวลา', 'คุ้มครบชุด', 'ร้านแท้ตรงปก', 'พร้อมส่งจากไทย', 'ของหมดไว', 'ซอฟต์เซลล์เช็คราคา'];
+        html += `<div class="sec-banner sec-cta"><span>🛒 ช่วงที่ 3: ปิดการขาย CTA (7 ประโยค · ~40 วิ)</span><span>ชี้ตะกร้าชัดเจน</span></div>`;
+        item.ctas.forEach((c, cidx) => {
+          const lid = `C${cidx + 1}`;
+          const isDone = doneSet.has(lid);
+          html += `
+            <div class="line-card ${isDone ? 'done' : ''}" data-line="${lid}" onclick="toggleLine('${lid}')">
+              <div class="line-header">
+                <div class="line-badges">
+                  <span class="l-badge lb-cta">CTA ${cidx + 1} · ${ctaLabels[cidx] || 'ปิดการขาย'}</span>
+                </div>
+                <span class="pause-cue">⏸ เงียบ 1 วิ</span>
+              </div>
+              <div class="spoken-text">“${c}”</div>
+            </div>
+          `;
+        });
+      }
+
+      document.getElementById('productContainer').innerHTML = html;
+    }
+
+    function changeFont(delta) {
+      state.fontSize = Math.max(16, Math.min(32, (state.fontSize || 21) + delta));
+      document.documentElement.style.setProperty('--script-size', state.fontSize + 'px');
+      saveState();
+    }
+
+    function toggleTheme() {
+      state.light = !state.light;
+      document.body.classList.toggle('light-mode', state.light);
+      document.getElementById('themeBtn').textContent = state.light ? '🌙' : '☀️';
+      saveState();
+    }
+
+    function updateSpeedLabel() {
+      document.getElementById('speedVal').textContent = document.getElementById('speedRange').value;
+    }
+
+    function toggleScroll() {
+      if (isScrolling) stopScroll();
+      else startScroll();
+    }
+
+    function startScroll() {
+      isScrolling = true;
+      document.body.classList.add('scrolling');
+      const btn = document.getElementById('playBtn');
+      btn.textContent = '⏸ หยุดไหล';
+      btn.classList.add('playing');
+      let lastTs = performance.now();
+      function step(now) {
+        if (!isScrolling) return;
+        const dt = (now - lastTs) / 1000;
+        lastTs = now;
+        const spd = Number(document.getElementById('speedRange').value || 4);
+        const pxPerSec = 14 + spd * 9;
+        scrollAccum += pxPerSec * dt;
+        if (scrollAccum >= 1) {
+          const move = Math.floor(scrollAccum);
+          scrollAccum -= move;
+          window.scrollBy(0, move);
+        }
+        if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 4) {
+          stopScroll();
+          return;
+        }
+        scrollRaf = requestAnimationFrame(step);
+      }
+      scrollRaf = requestAnimationFrame(step);
+    }
+
+    function stopScroll() {
+      isScrolling = false;
+      document.body.classList.remove('scrolling');
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      const btn = document.getElementById('playBtn');
+      if (btn) {
+        btn.textContent = '▶️ ไหลบท';
+        btn.classList.remove('playing');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
