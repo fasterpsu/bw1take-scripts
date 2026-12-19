@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BW 1Take v5.5 — คู่มือสูตรถ่ายทำ 15 คลิปเพอร์เฟค (สูตรประหยัดแรง 8 · 6×3 · 7 เปิดด้วย Hook + Body-Lead)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-soft: #121931;
+      --card: #161f3a;
+      --card-hover: #1c2748;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f3f6ff;
+      --muted: #a4b1d4;
+      --gold: #ffe600;
+      --gold-soft: rgba(255, 230, 0, 0.14);
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.14);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.15);
+      --purple: #a855f7;
+      --purple-soft: rgba(168, 85, 247, 0.15);
+      --orange: #fb923c;
+      --orange-soft: rgba(251, 146, 60, 0.15);
+      --red: #f43f5e;
+      --red-soft: rgba(244, 63, 94, 0.15);
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 15% 0%, #19254c 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+      padding-bottom: 80px;
+    }
+
+    h1, h2, h3, h4, .font-head {
+      font-family: 'Prompt', sans-serif;
+      line-height: 1.35;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 22px;
+    }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 16, 32, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Prompt', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--gold);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-family: 'Prompt', sans-serif;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--text);
+      border-color: rgba(255, 230, 0, 0.4);
+      background: rgba(255, 230, 0, 0.08);
+    }
+    .print-btn {
+      cursor: pointer;
+      font-family: 'Prompt', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: #0b1020;
+      background: var(--gold);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 14px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, rgba(28, 39, 75, 0.95) 0%, rgba(17, 24, 48, 0.95) 100%);
+      border: 1px solid rgba(255, 230, 0, 0.25);
+      border-radius: 24px;
+      padding: 36px 34px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(255, 230, 0, 0.14) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .badge-gold { background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(255, 230, 0, 0.35); }
+    .badge-cyan { background: var(--cyan-soft); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35); }
+    .badge-green { background: var(--green-soft); color: var(--green); border: 1px solid rgba(34, 197, 94, 0.35); }
+    .badge-red { background: var(--red-soft); color: var(--red); border: 1px solid rgba(244, 63, 94, 0.35); }
+    .badge-purple { background: var(--purple-soft); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.35); }
+    .badge-orange { background: var(--orange-soft); color: var(--orange); border: 1px solid rgba(251, 146, 60, 0.35); }
+
+    .hero h1 {
+      font-size: clamp(24px, 3.3vw, 36px);
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+    .hero h1 span {
+      color: var(--gold);
+    }
+    .hero p.subtitle {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 960px;
+    }
+
+    /* Master Formula KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+      margin-top: 26px;
+    }
+    .kpi-card {
+      background: rgba(11, 16, 32, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      position: relative;
+    }
+    .kpi-card.gold { border-top: 4px solid var(--gold); }
+    .kpi-card.cyan { border-top: 4px solid var(--cyan); }
+    .kpi-card.green { border-top: 4px solid var(--green); }
+    .kpi-card.purple { border-top: 4px solid var(--purple); }
+    .kpi-label {
+      font-family: 'Prompt', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .kpi-value {
+      font-family: 'Prompt', sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      margin: 6px 0 6px;
+      color: #fff;
+    }
+    .kpi-card.gold .kpi-value { color: var(--gold); }
+    .kpi-card.cyan .kpi-value { color: var(--cyan); }
+    .kpi-card.green .kpi-value { color: var(--green); }
+    .kpi-card.purple .kpi-value { color: #d8b4fe; }
+    .kpi-desc {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow);
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--gold);
+      color: #0b1020;
+      font-family: 'Prompt', sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    /* Grid utilities */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .subcard {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .subcard h3 {
+      font-size: 17px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .subcard p, .subcard li {
+      font-size: 15px;
+      color: #dbe4ff;
+    }
+    .subcard ul {
+      padding-left: 20px;
+      margin-top: 8px;
+    }
+    .subcard li + li {
+      margin-top: 6px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-top: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-soft);
+      font-size: 14.5px;
+    }
+    th {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--gold);
+      font-family: 'Prompt', sans-serif;
+      font-weight: 600;
+      text-align: left;
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 12px 15px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.025); }
+
+    /* Callouts */
+    .callout {
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin: 16px 0;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .callout-gold { background: rgba(255, 230, 0, 0.08); border-left: 4px solid var(--gold); }
+    .callout-red { background: rgba(244, 63, 94, 0.09); border-left: 4px solid var(--red); }
+    .callout-green { background: rgba(34, 197, 94, 0.09); border-left: 4px solid var(--green); }
+    .callout-cyan { background: rgba(56, 189, 248, 0.09); border-left: 4px solid var(--cyan); }
+    .callout-purple { background: rgba(168, 85, 247, 0.1); border-left: 4px solid var(--purple); }
+    .callout-icon { font-size: 22px; line-height: 1.2; }
+    .callout-body strong { font-family: 'Prompt', sans-serif; color: #fff; }
+
+    /* Visual Timeline Bar */
+    .timeline-bar {
+      display: flex;
+      flex-wrap: nowrap;
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 10px 0 14px;
+      border: 1px solid var(--border);
+      font-family: 'Prompt', sans-serif;
+    }
+    .tl-seg {
+      padding: 12px 10px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .tl-hook { background: rgba(255, 230, 0, 0.22); color: var(--gold); flex: 20; border-right: 1px solid var(--border); }
+    .tl-bodylead { background: rgba(168, 85, 247, 0.25); color: #e9d5ff; flex: 20; border-right: 1px solid var(--border); }
+    .tl-body { background: rgba(56, 189, 248, 0.22); color: var(--cyan); flex: 58; border-right: 1px solid var(--border); }
+    .tl-cta  { background: rgba(34, 197, 94, 0.22); color: var(--green); flex: 18; }
+    .tl-seg span { display: block; font-size: 11.5px; color: var(--text); opacity: 0.85; font-weight: 400; margin-top: 3px; }
+
+    /* Example quotes */
+    .quote-good, .quote-bad {
+      font-size: 14px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      margin-top: 8px;
+    }
+    .quote-good {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: #dcfce7;
+    }
+    .quote-bad {
+      background: rgba(244, 63, 94, 0.1);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+      color: #ffe4e6;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--gold);
+    }
+
+    /* Interactive Checklist */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s;
+    }
+    .check-item:hover { border-color: rgba(255, 230, 0, 0.4); }
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--gold);
+      flex-shrink: 0;
+    }
+    .check-item.checked {
+      background: rgba(34, 197, 94, 0.1);
+      border-color: rgba(34, 197, 94, 0.4);
+    }
+    .check-item.checked span {
+      text-decoration: line-through;
+      opacity: 0.75;
+    }
+
+    .progress-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--green));
+      transition: width 0.25s ease;
+    }
+    .reset-btn {
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-family: 'Prompt', sans-serif;
+      font-size: 12.5px;
+    }
+
+    /* Phone Frame Safe Zone Diagram */
+    .phone-frame {
+      width: 240px;
+      height: 410px;
+      margin: 0 auto;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 26px;
+      background: linear-gradient(180deg, #1b274b 0%, #10172d 100%);
+      position: relative;
+      overflow: hidden;
+      font-family: 'Prompt', sans-serif;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+    }
+    .zone-top-ui {
+      height: 38px;
+      background: rgba(244, 63, 94, 0.22);
+      border-bottom: 1px dashed rgba(244, 63, 94, 0.6);
+      font-size: 11px;
+      color: #fda4af;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .zone-headline {
+      height: 48px;
+      background: rgba(255, 230, 0, 0.2);
+      border-bottom: 1px dashed var(--gold);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 8px;
+    }
+    .zone-action {
+      height: 204px;
+      background: rgba(34, 197, 94, 0.11);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      color: #bbf7d0;
+      font-size: 12.5px;
+    }
+    .zone-sub {
+      height: 52px;
+      background: rgba(56, 189, 248, 0.2);
+      border-top: 1px dashed var(--cyan);
+      border-bottom: 1px dashed var(--cyan);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .zone-bot-ui {
+      height: 68px;
+      background: rgba(244, 63, 94, 0.22);
+      font-size: 11px;
+      color: #fda4af;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 10px;
+    }
+
+    @media print {
+      body { background: #fff; color: #111; padding: 0; }
+      .topbar, .print-btn, .reset-btn { display: none !important; }
+      .hero, .section, .subcard, .kpi-card, table, th, td {
+        background: #fff !important;
+        color: #111 !important;
+        border-color: #ccc !important;
+        box-shadow: none !important;
+      }
+      .hero h1, .hero h1 span, .kpi-value, th, .callout-body strong { color: #000 !important; }
+      .muted, .kpi-desc, .subcard p, .subcard li { color: #222 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-pill">🎬 BW 1Take v5.5 · Master Shooting Playbook (Hybrid Body-Lead Edition)</div>
+      <div class="nav-links">
+        <a href="#formula">สูตรทองคำ 8 · 6×3 · 7</a>
+        <a href="#history">ผ่าประวัติ 41 สินค้า</a>
+        <a href="#shooting">วิธีถ่าย &amp; จังหวะพูด</a>
+        <a href="#hooks">8 Hooks (~45 วิ)</a>
+        <a href="#usps">6 จุดขาย × 3 แบบ (ควบเปิดหัว!)</a>
+        <a href="#ctas">7 CTAs</a>
+        <a href="#cheatsheet">โพยหน้ากล้อง 3.5 นาที</a>
+      </div>
+      <button class="print-btn" onclick="window.print()">🖨️ พิมพ์ / บันทึก PDF</button>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <!-- HERO & MASTER FORMULA -->
+    <header class="hero" id="formula">
+      <div class="badge-row">
+        <span class="badge badge-gold">📊 วิเคราะห์จากข้อมูลจริง 41 SKUs · 595 คลิป · 1,267 ท่อนพูด</span>
+        <span class="badge badge-purple">⚡ อัปเกรดสูตรประหยัดแรง: Hook แค่ 8 ท่อน (~45 วิ) + Body-Lead เปิดหัวอีก 7 คลิป!</span>
+        <span class="badge badge-green">🎯 เป้าหมาย: ถ่ายแค่ 3.5–4 นาที → ได้ 15 คลิปเพอร์เฟค (26–34 วิ/คลิป)</span>
+      </div>
+      <h1>คัมภีร์ถ่าย 1-Take ให้ได้ <span>15 คลิปเพอร์เฟค</span> ใน 3.5 – 4 นาที</h1>
+      <p class="subtitle">
+        ใช้จุดแข็งของอัลกอริทึม <code>CombinatorialPlanner</code> ให้คุ้มที่สุด: เพราะ <strong>Pure Hook ใช้ได้แค่ครั้งเดียวแล้วทิ้ง (ห้ามวางกลางคลิป)</strong> จึงไม่ต้องพูดถึง 18 อันให้เหนื่อยฟรี 2 นาที! แค่พูด <strong>Pure Hook 8 ประโยค (~45 วินาที)</strong> เปิดคลิปชุดแรก แล้วให้ระบบดึง <strong>Body มุมโชว์/แก้ปัญหา (<code>body_lead_hook</code>)</strong> จากคลังจุดขาย <code>6×3</code> ขึ้นมาเปิดหัวอีก <strong>7 คลิปที่เหลือ</strong> อัตโนมัติ!
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card gold">
+          <div class="kpi-label">1. ประโยคเปิดหัวแท้ (PURE HOOK)</div>
+          <div class="kpi-value">8 ประโยค</div>
+          <div class="kpi-desc"><strong>ใช้เวลาพูดแค่ ~45–50 วินาที!</strong> (4 หมวด × หมวดละ 2 แบบ) ใช้เปิดหัวคลิปที่ <strong>#1 – #8</strong> แบบจั่วหัวตรงเป้า</div>
+        </div>
+        <div class="kpi-card cyan">
+          <div class="kpi-label">2. จุดขายควบ 2 หน้าที่ (BODY / USP)</div>
+          <div class="kpi-value">6 ข้อ × 3 แบบ</div>
+          <div class="kpi-desc">รวม <strong>18 ท่อน</strong> (~1 นาที 50 วิ) ทำงาน <strong>2 เด้ง</strong>: เป็นเนื้อหากลางคลิป + ดึงตัวคมสุด <strong>7 ท่อน</strong> ขึ้นไปเปิดคลิป <strong>#9 – #15</strong> (ซ้ำเฉลี่ยแค่ <strong>20.7%!</strong>)</div>
+        </div>
+        <div class="kpi-card green">
+          <div class="kpi-label">3. ปิดการขายชี้ตะกร้า (CTA)</div>
+          <div class="kpi-value">7 ประโยค</div>
+          <div class="kpi-desc"><strong>ใช้เวลาพูดแค่ ~40 วินาที</strong> ครอบคลุม 7 อารมณ์ปิดการขาย กระจายท้ายคลิป → แต่ละแบบซ้ำแค่ 2–3 คลิป</div>
+        </div>
+        <div class="kpi-card purple">
+          <div class="kpi-label">4. เวลากองถ่ายรวม (RAW 1-TAKE)</div>
+          <div class="kpi-value">3.5 – 4.0 นาที</div>
+          <div class="kpi-desc">สั้นลงเกือบ 2 นาที! ได้คลังสะอาด <strong>33 Atoms</strong> ไม่มีฟุตเทจตาย → เรนเดอร์ออก 15 คลิป ยาวคลิปละ <strong>26–34 วินาที</strong> เป๊ะ</div>
+        </div>
+      </div>
+
+      <!-- Dual Story Arc Anatomy -->
+      <div style="margin-top: 24px;">
+        <div style="font-family:'Prompt',sans-serif; font-size:14px; color:var(--muted); margin-bottom:4px;">
+          📐 บรรณาธิการจะผสม <strong>2 โครงเรื่องอัตโนมัติ</strong> (ทำให้ 15 คลิปมีจังหวะต่างกัน ไม่ดูเป็นแพตเทิร์นซ้ำในช่อง TikTok):
+        </div>
+
+        <div style="font-family:'Prompt',sans-serif; font-size:12.5px; color:var(--gold); margin-top:8px;">
+          ▶ คลิปที่ #1 – #8 (8 คลิป · โครง <code>bw_classic</code>): เปิดด้วย Pure Hook จั่วหัว + 3–4 จุดขาย + 1 CTA
+        </div>
+        <div class="timeline-bar">
+          <div class="tl-seg tl-hook">
+            1× PURE HOOK (8 แบบไม่ซ้ำ)
+            <span>4–5 วินาที (จี้ปัญหา / เปิดตัว / ราคาช็อก)</span>
+          </div>
+          <div class="tl-seg tl-body">
+            3–4× BODY จุดขายคนละกลุ่ม (จาก 6 กลุ่ม)
+            <span>16–22 วินาที (สเปก + สาธิต + ประโยชน์)</span>
+          </div>
+          <div class="tl-seg tl-cta">
+            1× CTA ปิดท้าย
+            <span>4–5 วินาที</span>
+          </div>
+        </div>
+
+        <div style="font-family:'Prompt',sans-serif; font-size:12.5px; color:#e9d5ff; margin-top:6px;">
+          ▶ คลิปที่ #9 – #15 (7 คลิป · โครง <code>body_lead_hook</code>): พุ่งเข้าจุดขาย/ช็อตสาธิตตั้งแต่วิแรก + 3 จุดขายกลุ่มอื่น + 1 CTA
+        </div>
+        <div class="timeline-bar" style="margin-bottom:0;">
+          <div class="tl-seg tl-bodylead">
+            1× BODY-LEAD OPENER (7 แบบไม่ซ้ำ)
+            <span>5 วินาที (ดึงจากมุมสาธิต/ประโยชน์ใน 18 Body!)</span>
+          </div>
+          <div class="tl-seg tl-body">
+            3× BODY จุดขายกลุ่มที่เหลือ (ไม่ชนกลุ่มกับตัวเปิด!)
+            <span>15–18 วินาที (รวมตัวเปิด = ครบ 4 จุดขาย/คลิป)</span>
+          </div>
+          <div class="tl-seg tl-cta">
+            1× CTA ปิดท้าย
+            <span>4–5 วินาที</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: HISTORICAL AUDIT -->
+    <section class="section" id="history">
+      <div class="section-header">
+        <div class="section-title">
+          <span class="step-num">1</span>
+          <span>ผ่าประวัติการตัดต่อจริง 41 สินค้า (595 คลิป) — เจออะไรบ้าง?</span>
+        </div>
+        <span class="badge badge-cyan">แหล่งข้อมูลจริง: workspace/cache/*.manifest.json &amp; reports/</span>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 20px;">
+        <div class="subcard">
+          <h3>📈 ภาพรวมตัวเลขจริงทั้งคลัง</h3>
+          <ul>
+            <li><strong>สินค้าที่ตัดต่อแล้ว:</strong> 41 SKUs (595 คลิป)</li>
+            <li><strong>ท่อนพูดที่เก็บไว้ใช้:</strong> 1,267 Atoms (เฉลี่ย 30.9 ท่อน/สินค้า — ใกล้เคียงสูตร <code>33 ท่อน</code> ของเราเป๊ะ!)</li>
+            <li><strong>ความยาวเฉลี่ยรายท่อน:</strong> Hook <code>6.05s</code> · Body <code>5.62s</code> · CTA <code>4.94s</code></li>
+            <li><strong>ความยาวคลิปสุทธิ:</strong> เฉลี่ย <code>27.5s</code> (โซนทอง v5.5 คือ <code>25–40s</code>)</li>
+          </ul>
+        </div>
+        <div class="subcard">
+          <h3>✂️ สถิติรอยตัด &amp; เทคเสีย</h3>
+          <ul>
+            <li><strong>ใช้เต็มประโยค (<code>FULL</code>):</strong> 2,521 ซีน (<strong>81.2%</strong> — เสียงเนียนที่สุด)</li>
+            <li><strong>ต้องเฉือนหัว (<code>TRIM_HEAD</code>):</strong> 371 ซีน (12.0% — เพราะติดคำเชื่อม <em>“และ/ส่วน”</em>)</li>
+            <li><strong>ต้องเฉือนท้าย (<code>TRIM_TAIL</code>):</strong> 189 ซีน (6.1% — เพราะติดคำว่าตะกร้ากลางคลิป)</li>
+            <li><strong>เทคเสียที่ระบบโยนทิ้ง:</strong> <code>131</code> จุด + พยางค์หน้าแหว่ง <code>36</code> จุด</li>
+          </ul>
+        </div>
+        <div class="subcard">
+          <h3>⚠️ แจ้งเตือน QA สูงสุดในระบบ</h3>
+          <ul>
+            <li><strong>อันดับ 1:</strong> <code>COHERENCE_WARNING</code> (<strong>94 ครั้ง</strong>) — ขาดสเปกคู่บังคับในคลิป</li>
+            <li><strong>อันดับ 2:</strong> <code>HIGH_CLIP_OVERLAP</code> (<strong>37 ครั้ง</strong>) — จุดขายพูดไว้แบบเดียวจนซ้ำข้ามคลิป</li>
+            <li><strong>อันดับ 3:</strong> <code>MID_CTA / HYBRID</code> (<strong>51 ท่อน</strong>) — เผลอพูด <em>“พิกัดในตะกร้า”</em> ปนในจุดขาย</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="font-size:17px; margin-bottom:10px;">🔍 ตารางเปรียบเทียบเคสจริง: สินค้าที่ได้ 15 คลิปเพอร์เฟค vs สินค้าที่ติดคอขวด</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>รหัสสินค้า (SKU)</th>
+              <th>ฟุตเทจดิบ / พูดจริง</th>
+              <th>ท่อนสะอาด</th>
+              <th>จำนวนคลิปที่ได้</th>
+              <th>ความยาวคลิป</th>
+              <th>ซีนที่ถูกใช้ซ้ำสูงสุด</th>
+              <th>บทเรียนสำคัญจากระบบบรรณาธิการ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>TB21</strong> <span class="badge badge-green">ต้นแบบ Body-Lead!</span></td>
+              <td>6m 10s / 225s</td>
+              <td>36 ท่อนใช้งาน</td>
+              <td><strong>15 คลิป</strong> (เปิดไม่ซ้ำ 15/15)</td>
+              <td>33.4 – 44.3s</td>
+              <td><code>A16</code>: 6 ครั้ง (40%)</td>
+              <td><strong>มี Pure Hook แค่ 11 ท่อน + Body 20 ท่อน + CTA 7 ท่อน!</strong> อีก 4 คลิปดึง Body มาเปิดหัว ได้ครบ 15 คลิปแบบไร้ CTA รั่ว 0%</td>
+            </tr>
+            <tr>
+              <td><strong>CITH</strong> <span class="badge badge-green">S-Tier</span></td>
+              <td>5m 47s / 207s</td>
+              <td>33 ท่อนใช้งาน</td>
+              <td><strong>15 คลิป</strong> (เปิดไม่ซ้ำ 15/15)</td>
+              <td>26.8 – 35.0s</td>
+              <td><code>A25</code>: 5 ครั้ง (33%)</td>
+              <td>ใช้ท่อนสะอาด <strong>33 ท่อน</strong> พอดีเป๊ะ! ไม่มีซีนไหนซ้ำเกิน 33% เลย แต่พูดคัดทิ้งตอนต้นเยอะ (52 เหลือ 33) เพราะเค้น Hook เยอะไป</td>
+            </tr>
+            <tr>
+              <td><strong>TB16</strong> <span class="badge badge-green">S-Tier</span></td>
+              <td>5m 49s / 247s</td>
+              <td>42/43 ท่อน</td>
+              <td><strong>15 คลิป</strong> (เปิดไม่ซ้ำ 15/15)</td>
+              <td>26.7 – 39.5s</td>
+              <td><code>A36</code>: <strong>8 ครั้ง (53%)</strong></td>
+              <td>จุดขายหลักกระจายดีมาก <strong>จุดพลาดเดียว:</strong> เรื่อง <em>“ยางรองกันลื่น” (A36)</em> พูดแค่แบบเดียว เลยถูกหยิบซ้ำ 8 คลิป</td>
+            </tr>
+            <tr>
+              <td><strong>SM67</strong> <span class="badge badge-orange">ซ้ำเฉพาะจุด</span></td>
+              <td>6m 08s / 202s</td>
+              <td>31/45 ท่อน</td>
+              <td><strong>15 คลิป</strong></td>
+              <td>34.2 – 40.3s</td>
+              <td><code>A33</code>: <strong>10 ครั้ง (67%)</strong></td>
+              <td>จุดขายย่อยที่พูดไว้แค่ประโยคเดียว (Singleton) ถูกดึงไปโปะเวลาให้ถึงเกณฑ์ จนซ้ำถึง 10 ใน 15 คลิป</td>
+            </tr>
+            <tr>
+              <td><strong>PN6F</strong> <span class="badge badge-orange">ตะกร้าปน</span></td>
+              <td>4m 45s / 153s</td>
+              <td>21/23 ท่อน</td>
+              <td><strong>15 คลิป</strong> (สั้น 17–21s)</td>
+              <td>17.5 – 21.4s</td>
+              <td><code>A20</code>: 6 ครั้ง (40%)</td>
+              <td>เผลอพูดคำว่า <em>“ตะกร้า”</em> ปนในท่อนพูดถึง <strong>9 จาก 23 ท่อน</strong> เหลือเนื้อหาบริสุทธิ์แค่ 14 ท่อน ทำให้คลิปสั้นเพียง ~19 วิ</td>
+            </tr>
+            <tr>
+              <td><strong>PF12</strong> <span class="badge badge-red">ไม่ถึง 15</span></td>
+              <td>4m 32s / 136s</td>
+              <td>25 ท่อนคัด</td>
+              <td><strong>12 คลิป</strong></td>
+              <td>16.5 – 21.4s</td>
+              <td><code>A32</code>: 4 ครั้ง (33%)</td>
+              <td>พูดประโยคสั้นเฉลี่ย 4.3s และมี CTA บริสุทธิ์แค่ 3 แบบ พอคัดเทคเสียออกทำให้วัตถุดิบพอแค่ 12 คลิป</td>
+            </tr>
+            <tr>
+              <td><strong>BRKN</strong> <span class="badge badge-red">ไม่ถึง 15</span></td>
+              <td>2m 13s / 103s</td>
+              <td>16 ท่อน</td>
+              <td><strong>8 คลิป</strong></td>
+              <td>22.0 – 31.8s</td>
+              <td><code>A16</code>: <strong>8 ครั้ง (100%)</strong></td>
+              <td>ถ่ายแค่ 16 ท่อน และมี CTA แค่ 1 ท่อน ทำให้ตอนจบเหมือนกันทั้ง 8 คลิป 100%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 6 Key Traps -->
+      <h3 style="font-size:18px; margin: 24px 0 12px;">🚨 6 กับดักหน้ากล้องที่ต้องเลี่ยงเพื่อให้สูตร 33 ท่อนออก 15 คลิปเพอร์เฟค 100%</h3>
+      <div class="grid-2">
+        <div class="subcard">
+          <h3>❌ 1. กับดัก “ลูกผสม จุดขาย+ตะกร้า ในประโยคเดียว” (เจอ 51 ท่อน!)</h3>
+          <p>ทันทีที่พูดจุดขายแล้วแถมคำว่า <em>“พิกัดอยู่ในตะกร้านะ”</em> ต่อท้าย กฎ <code>AtomRoleRules</code> จะเตะประโยคนั้นไปเป็น CTA ท้ายคลิปทันที ห้ามขึ้นเปิดหัว (<code>CTA_AT_OPENING</code>) และห้ามวางกลางคลิป (<code>MID_CLIP_CTA</code>) เสียทั้ง Body และเสียโอกาสใช้เป็น Body-Lead!</p>
+        </div>
+
+        <div class="subcard">
+          <h3>❌ 2. กับดัก “ขึ้นต้น Body ด้วยคำเชื่อม (และ / แล้วก็ / ส่วน)”</h3>
+          <p>สำคัญมากในสูตรใหม่! เพราะเราต้องดึง <strong>Body 7 ท่อนขึ้นไปเป็นประโยคเปิดคลิป #9–#15 (<code>body_lead_hook</code>)</strong> ถ้าขึ้นต้นว่า <em>“และด้านล่างมียางรอง...”</em> มันจะเปิดคลิปไม่ได้ทันที ต้องโดนเฉือน <code>TRIM_HEAD</code> เสี่ยงคำแหว่ง ให้พูดตรงๆ ว่า <em>“ด้านล่างของแก้วมียางรองกันลื่นมาให้ด้วย”</em></p>
+        </div>
+
+        <div class="subcard">
+          <h3>❌ 3. กับดัก “จุดขายเดี่ยวไร้ตัวสำรอง” (Singleton Bottleneck)</h3>
+          <p>จุดขายรอง เช่น <em>ยางรองก้นแก้ว, หูหิ้ว, ของแถม</em> ห้ามพูดแค่ประโยคเดียวเด็ดขาด เพราะบรรณาธิการจะดึงไปซ้ำ 8–10 คลิป (เหมือน <code>TB16 A36</code> 53% และ <code>SM67 A33</code> 67%) พูดครบ 3 มุมตามสูตร ซ้ำไม่เกิน 21% แน่นอน</p>
+        </div>
+
+        <div class="subcard">
+          <h3>❌ 4. กับดัก “พูดชื่อแบรนด์ซ้ำทุกท่อน” (Brand Cap = 1 ครั้ง/คลิป)</h3>
+          <p>ระบบล็อก <code>maxBrandMentionsPerClip = 1</code> ให้พูดชื่อแบรนด์ <strong>เฉพาะใน Pure Hook หมวดเปิดตัว (แค่ 2–3 ประโยค)</strong> ส่วนใน Body 18 ท่อน และ CTA 7 ท่อน ให้เรียกสินค้าว่า <em>“แก้วใบนี้ / โคมไฟรุ่นนี้ / พาวเวอร์แบงค์ตัวนี้”</em> แทน จะจับคู่ผสมกันได้อิสระ 100%</p>
+        </div>
+
+        <div class="subcard">
+          <h3>❌ 5. กับดัก “แก้คำผิดในลมหายใจเดิม” &amp; “รีบพูดหลังเอาใหม่”</h3>
+          <p>เจอ <code>TRAILING_RETAKE</code> 131 จุด และพยางค์หน้าขาด <code>[TRUNCATED_SYLLABLE]</code> 36 จุด เพราะพูดแก้ต่อทันทีโดยไม่เว้นช่องไฟ ต้องใช้จังหวะ: <strong>หยุด 0.8 วิ → “เอาใหม่” → หยุดเงียบ 1.2 วิ → พูดใหม่ตั้งแต่คำแรก</strong></p>
+        </div>
+
+        <div class="subcard">
+          <h3>❌ 6. กับดัก “ขาดสเปกคู่บังคับประจำหมวด” (Coherence Warning 94 ครั้ง)</h3>
+          <p>หมวด <strong>แก้วเก็บความเย็น</strong> ต้องมีทั้ง <code>ความจุ (ml/ออนซ์)</code> + <code>เกรดสแตนเลส (SUS316/304)</code> ในคลิปเดียวกัน · หมวด <strong>โซลาร์เซลล์</strong> ถ้าพูดอุปกรณ์พุก/น็อต/รีโมท ต้องมีคำว่า <code>แผง</code> + <code>โคม</code> ในคลิปนั้นด้วย จึงต้องล็อกไว้เป็นจุดขายข้อ 1 และข้อ 2 เสมอ</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: HOW TO SHOOT -->
+    <section class="section" id="shooting">
+      <div class="section-header">
+        <div class="section-title">
+          <span class="step-num">2</span>
+          <span>ต้องถ่ายยังไง? — เทคนิคหน้ากล้อง จังหวะหายใจ และการจัดเฟรม v5.5</span>
+        </div>
+        <span class="badge badge-gold">ถ่ายเทคเดียว 3.5–4 นาที · ไม่ต้องพูดคำว่า Hook/เนื้อหา/CTA</span>
+      </div>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:24px; align-items:center;">
+        <!-- Safe Zone Phone Mockup -->
+        <div>
+          <div class="phone-frame">
+            <div class="zone-top-ui">🚫 ขอบบน UI TikTok (0–140px)</div>
+            <div class="zone-headline">✨ Y=195px พาดหัวไร้กล่อง<br/>(Mahanakhon + Twemoji)</div>
+            <div class="zone-action">
+              <strong>✅ SAFE ZONE ใบหน้า &amp; สินค้า</strong>
+              <span style="margin-top:6px; font-size:11.5px; color:#e2e8f0;">
+                • เว้นพื้นที่เหนือศีรษะ 20–25%<br/>
+                • ถือสินค้าโชว์ระดับอก / ข้างแก้ม<br/>
+                • สลับท่าถือ &amp; ช็อตสาธิตชัดๆ (ดึงปก 15 รูปไม่ซ้ำ!)
+              </span>
+            </div>
+            <div class="zone-sub">💬 ซับไตเติล Mali-Medium (ไร้กล่อง)</div>
+            <div class="zone-bot-ui">🚫 โซนแคปชั่น + ตะกร้าเหลือง TikTok<br/>(ห้ามชูสินค้าต่ำติดขอบจอล่าง)</div>
+          </div>
+        </div>
+
+        <!-- Acoustic & Camera Rules -->
+        <div style="grid-column: span 2;">
+          <div class="grid-2">
+            <div class="subcard">
+              <h3>⏱️ 1. กฎหุบปากเงียบ 1.0 – 1.2 วินาทีหลังจบประโยค</h3>
+              <p>ระบบ <code>CueParser</code> ตัดแบ่ง Atom อัตโนมัติเมื่อเจอช่องเงียบ <code>&gt;= 0.55 วินาที</code></p>
+              <ul>
+                <li>พูดจบ 1 ประโยค → <strong>ปิดปากเงียบสนิท นับในใจ “หนึ่ง...” (~1 วินาที)</strong> แล้วค่อยพูดประโยคถัดไป</li>
+                <li>ในประโยคเดียวกัน <strong>อย่าหยุดหายใจค้างเกิน 0.4 วิ</strong> เพื่อไม่ให้ประโยคเดียวถูกหั่นเป็น 2 ท่อน</li>
+                <li>ส่งผลให้ซีนทั้งหมดตัดแบบ <code>cutType: "FULL"</code> ได้เกือบ 100% รอยต่อเสียงเนียนกริบ</li>
+              </ul>
+            </div>
+
+            <div class="subcard">
+              <h3>🔄 2. โปรโตคอลพูด “เอาใหม่” ให้คลีน 100%</h3>
+              <p>เมื่อพูดสะดุดหรือบอกสเปกผิด <strong>ห้ามพูดแก้ซ้ำในลมหายใจเดิมเด็ดขาด!</strong></p>
+              <ul>
+                <li><strong>ขั้นที่ 1:</strong> หยุดพูดทันที เว้นเงียบ <code>0.8 วินาที</code></li>
+                <li><strong>ขั้นที่ 2:</strong> พูดคำว่า <strong>“เอาใหม่”</strong> สั้นๆ ชัดๆ</li>
+                <li><strong>ขั้นที่ 3:</strong> <strong>หยุดเงียบสนิท <code>1.2 วินาที</code></strong> (กัน Acoustic Snap กินพยางค์แรก!)</li>
+                <li><strong>ขั้นที่ 4:</strong> เริ่มพูดประโยคนั้นใหม่ตั้งแต่คำแรกจนจบ</li>
+              </ul>
+            </div>
+
+            <div class="subcard">
+              <h3>🎯 3. เทคนิคพูด Body ให้เปิดหัวคลิป #9–#15 ได้ทันที</h3>
+              <ul>
+                <li>แทนที่จะพูดลอยๆ ว่า <em>“และด้านในเคลือบเซรามิก”</em> (คนดูงงว่าด้านในอะไรถ้าอยู่วิแรก)</li>
+                <li><strong>ให้ใส่ชื่อเรียกสินค้าสั้นๆ แทนคำว่า “และ”:</strong> เช่น <em>“ด้านในแก้วใบนี้เคลือบเซรามิกแท้...”</em> หรือ <em>“โคมไฟโซลาร์รุ่นนี้กันน้ำระดับ IP69...”</em></li>
+                <li>แค่นี้ประโยค Body นั้นจะวางกลางคลิปก็ลื่น หรือดึงไปเปิดหัววินาทีที่ 0 ของคลิป #9–#15 ก็คมกริบทันที!</li>
+              </ul>
+            </div>
+
+            <div class="subcard">
+              <h3>🧼 4. กฎคำต้องห้าม อย./สคบ./TikTok (0-Violation)</h3>
+              <ul>
+                <li>ห้ามพูดคำโอเวอร์เคลม: <code>100%</code>, <code>ดีที่สุด</code>, <code>คุ้มที่สุด</code>, <code>อันดับ 1</code>, <code>ตลอดกาล</code>, <code>หายขาด</code>, <code>การันตี</code></li>
+                <li>ใช้คำปลอดภัยที่ทรงพลังแทน เช่น <em>“เต็มที่ / งานดีมาก / รุ่นขายดีของร้าน / ตอบโจทย์สุดๆ”</em></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 8 HOOKS -->
+    <section class="section" id="hooks">
+      <div class="section-header">
+        <div class="section-title">
+          <span class="step-num">3</span>
+          <span>พูด HOOK แค่ 8 ประโยคพอ! (4 หมวดหลัก × หมวดละ 2 แบบ = ~45 วินาทีจบ)</span>
+        </div>
+        <span class="badge badge-gold">ประหยัดเวลาลงกว่าครึ่ง · ไม่เหนื่อย · ไม่มีฟุตเทจตาย</span>
+      </div>
+
+      <div class="callout callout-purple">
+        <div class="callout-icon">⚡</div>
+        <div class="callout-body">
+          <strong>ทำไม 8 Pure Hooks ถึงเป็นจุดสมดุลที่ฉลาดที่สุดของระบบ BW 1Take?</strong><br/>
+          1) <strong>ใช้เวลาพูดแค่ ~45–50 วินาที</strong> (ประโยคละ 4–5 วิ + พัก 1 วิ) เสียงยังสด พลังไม่ตกก่อนเข้าช่วงรีวิวสินค้า<br/>
+          2) <strong>ไม่มีฟุตเทจเสียเปล่า:</strong> เพราะระบบห้ามเอา Pure Hook ไปวางซ้อนกลางคลิป (<code>STACKED_HOOK</code>) พูด 8 อันก็ได้ใช้เปิดคลิป <strong>#1 – #8</strong> ครบทั้ง 8 อัน 100% (และต่อให้มี 1 อันพูดสะดุดคัดทิ้ง เหลือ 7 อัน ระบบก็ดึง Body-Lead มาเปิดเป็น 8 คลิปแทนอัตโนมัติ ยังได้ครบ 15 คลิปเต็มเหมือนเดิม!)<br/>
+          3) <strong>ได้ความหลากหลายของสไตล์คลิปในช่อง:</strong> 8 คลิปแรกเปิดแบบจั่วหัว (Hook-First) + อีก 7 คลิปหลังเปิดแบบพุ่งเข้าช็อตเด็ด/จุดขายทันที (Body-Lead) คนเลื่อนฟีดมาเจอไม่รู้สึกว่าเป็นคลิปแพตเทิร์นเดิม
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>หมวด Pure Hook (4 หมวดจำง่าย)</th>
+              <th>จำนวน</th>
+              <th>ใส่ชื่อแบรนด์ไหม?</th>
+              <th>โครงสร้างประโยคต้นแบบ (4–5 วินาที / 12–16 คำ)</th>
+              <th>ตัวอย่างจริงจากคลังที่เปิดหัวปังมาก</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Pain Point (จี้ปัญหาของเดิม)</strong><br/><span style="color:var(--muted);font-size:13px;">หยุดคนที่กำลังหงุดหงิดกับของเก่า</span></td>
+              <td><strong>2 แบบ</strong></td>
+              <td><span class="badge badge-cyan">ไม่ใส่แบรนด์</span></td>
+              <td>• แบบ 1: ปัญหาของเก่าพัง/ไม่พอ<br/>• แบบ 2: ปัญหาค่าใช้จ่าย/ความยุ่งยาก</td>
+              <td>• <em>“กระติกน้ำของเก่าหูหักใช่ไหม เอาหูเหล็กใบนี้ไปใช้เลย”</em> (TB16)<br/>• <em>“ไม่ต้องจ่ายค่าไฟแพงๆ อีกต่อไป เปลี่ยนไฟหน้าบ้านเป็นโซลาร์เซลล์ชุดนี้จบเลย”</em> (SC95)</td>
+            </tr>
+            <tr>
+              <td><strong>2. Curiosity (ขัดความเชื่อ / คุ้มช็อก)</strong><br/><span style="color:var(--muted);font-size:13px;">กระตุ้นความอยากรู้ / เทียบความคุ้ม</span></td>
+              <td><strong>2 แบบ</strong></td>
+              <td><span class="badge badge-cyan">ไม่ใส่แบรนด์</span></td>
+              <td>• แบบ 1: ตัวจริงสวยกว่ารูป / เกินคาด<br/>• แบบ 2: เทียบราคาแพงไม่ต้องซื้อ</td>
+              <td>• <em>“ตัวจริงสวยกว่าในรูปเยอะนะ อันนี้ไม่ใช่ตัวโชว์ ผมสั่งมาใช้เองจริงๆ”</em> (TB16)<br/>• <em>“ใครจะไปคิดว่าแก้วงานสวยพรีเมียมขนาดนี้ ราคาวันนี้จะไม่แรงเลย”</em> (CITH)</td>
+            </tr>
+            <tr>
+              <td><strong>3. Persona &amp; Gift (ระบุคนใช้ / ของขวัญ)</strong><br/><span style="color:var(--muted);font-size:13px;">เรียกกลุ่มลูกค้าและสายซื้อฝาก</span></td>
+              <td><strong>2 แบบ</strong></td>
+              <td><span class="badge badge-cyan">ไม่ใส่แบรนด์</span></td>
+              <td>• แบบ 1: เรียกสายใช้งานตรงๆ (คาเฟ่/รถ/สวน)<br/>• แบบ 2: มุมกล่องสวยซื้อเป็นของขวัญ</td>
+              <td>• <em>“ใครเป็นสายคาเฟ่ ชอบดื่มชาเย็นกาแฟทุกวัน แนะนำแก้วเคลือบเซรามิกใบนี้เลย”</em> (CITH)<br/>• <em>“กล่องสวยพรีเมียมแบบนี้ แค่ติดโบว์อันเดียวมอบเป็นของขวัญให้ผู้ใหญ่ได้เลย”</em> (CITH)</td>
+            </tr>
+            <tr>
+              <td><strong>4. Brand &amp; Hero Intro (เปิดตัวแบรนด์/รุ่นใหม่)</strong><br/><span style="color:var(--muted);font-size:13px;">โชว์ของชัดๆ + บอกชื่อแบรนด์</span></td>
+              <td><strong>2 แบบ</strong></td>
+              <td><span class="badge badge-gold">ใส่ชื่อแบรนด์ตรงนี้!</span></td>
+              <td>• แบบ 1: แบรนด์ X ออกรุ่นใหม่อัปเกรด<br/>• แบบ 2: นี่คือ [สินค้า+แบรนด์] (ถือโชว์เด่นๆ)</td>
+              <td>• <em>“ซิลวาโก้ออกแก้วเก็บความเย็นรุ่นใหม่ Thailand Limited Edition สวยงามมาก”</em> (CITH)<br/>• <em>“นี่คือพาวเวอร์แบงค์ 20,000mAh รุ่นอัปเกรดจากแบรนด์ Bobo ที่มีสายชาร์จในตัว”</em> (PB20)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-red">
+        <div class="callout-icon">⛔</div>
+        <div class="callout-body">
+          <strong>กฎเหล็กของ 8 Hooks:</strong> ห้ามพูดคำว่า <em>“ตะกร้า / พิกัด / จิ้มซ้ายมือ”</em> ใน Hook เด็ดขาด! ถ้าจะพูดเรื่องโปรโมชั่นตอนเปิดหัว ให้พูดว่า <strong>“วันนี้เขาจัดโปรซื้อ 1 แถม 1 อยู่”</strong> (ไม่เอ่ยคำว่าตะกร้า) เพื่อให้ผ่านด่าน <code>CTA_AT_OPENING</code> 100%
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: BODY / USP MATRIX -->
+    <section class="section" id="usps">
+      <div class="section-header">
+        <div class="section-title">
+          <span class="step-num">4</span>
+          <span>จุดขาย (BODY): 6 ข้อ × 3 แบบ (= 18 ท่อน) — เป็นทั้งเนื้อหา &amp; ตัวเปิดหัวอีก 7 คลิป!</span>
+        </div>
+        <span class="badge badge-cyan">อัตราใช้ซ้ำต่ำเพียง 3.1 ครั้ง/15 คลิป (20.7%) · พูดรวม ~1 นาที 50 วิ</span>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 18px;">
+        <div class="subcard">
+          <h3>🧮 พิสูจน์ตัวเลขใหม่: เมื่อ Body ต้องเปิดหัวอีก 7 คลิป จะซ้ำเยอะไหม?</h3>
+          <ul>
+            <li><strong>คลิป #1 – #8 (<code>bw_classic</code>):</strong> ใช้ Pure Hook 1 + Body 3.5 ข้อ = <code>28 สล็อต Body</code></li>
+            <li><strong>คลิป #9 – #15 (<code>body_lead_hook</code>):</strong> ใช้ Body เปิดหัว 1 + Body กลางคลิปอีก 3 ข้อ (รวมครบ 4 จุดขายคนละกลุ่ม!) = <code>7 × 4 = 28 สล็อต Body</code></li>
+            <li>รวมทั้งแบตช์ 15 คลิป ใช้สล็อต Body ทั้งหมด <code>56 สล็อต</code> หารด้วยคลัง <code>18 ท่อน (6×3)</code></li>
+            <li>ผลลัพธ์ = <strong>แต่ละท่อน Body ถูกหยิบใช้เฉลี่ยแค่ <code>3.11 ครั้ง / 15 คลิป (20.7%)</code> เท่านั้น!</strong> ต่ำกว่าเพดาน 45% ครึ่งต่อครึ่ง และไม่มีทางชนกลุ่มจุดขายซ้ำในคลิปเดียว!</li>
+          </ul>
+        </div>
+
+        <div class="subcard">
+          <h3>🛡️ กฎ “2 ข้อแรก = สเปกบังคับ” (แก้ Coherence Warning 100%)</h3>
+          <p>ล็อก <strong>จุดขายข้อที่ 1 และ ข้อที่ 2</strong> เป็นสเปกคู่บังคับประจำหมวดเสมอ เพื่อให้ทั้งคลิป <code>bw_classic</code> และ <code>body_lead_hook</code> มีสเปกครบทุกคลิป:</p>
+          <ul>
+            <li><strong>แก้ว/กระบอกน้ำ:</strong> ข้อ 1 = <code>ความจุ (ml/ออนซ์)</code> · ข้อ 2 = <code>สแตนเลส SUS316/304 + เซรามิก</code></li>
+            <li><strong>ไฟโซลาร์เซลล์:</strong> ข้อ 1 = <code>ขนาดโคมไฟ + ชิป LED + W</code> · ข้อ 2 = <code>ขนาดแผงโซลาร์โมโน + ชาร์จไว</code></li>
+            <li><strong>พาวเวอร์แบงค์:</strong> ข้อ 1 = <code>ความจุ mAh + มอก.</code> · ข้อ 2 = <code>สายชาร์จในตัว + Fast Charge</code></li>
+            <li><strong>สกินแคร์/บาล์ม/น้ำหอม:</strong> ข้อ 1 = <code>ปริมาณกรัม/ml + ระยะเวลาใช้</code> · ข้อ 2 = <code>เนื้อสัมผัส/ส่วนผสม/กลิ่น</code></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="font-size:18px; margin: 18px 0 10px;">🎛️ สูตรแตก 1 จุดขายเป็น 3 แบบ — ให้มีตัวพร้อมขึ้นเป็น “เปิดหัว Body-Lead” อัตโนมัติถึง 12 ท่อน!</h3>
+      <p style="color:var(--muted); margin-bottom:12px;">
+        เพียงพูดทั้ง 3 มุมโดย <strong>ไม่ขึ้นต้นด้วยคำว่า “และ / แล้วก็ / ส่วน”</strong> คุณจะได้คลัง Body-Lead ที่พร้อมเปิดหัวคลิป #9–#15 ถึง 12–18 ตัวเลือก (บรรณาธิการต้องการแค่ 7 ตัว คัดเฉพาะช็อตที่คมที่สุดขึ้นเปิดหัวได้เลย!):
+      </p>
+
+      <div class="grid-3" style="margin-bottom: 20px;">
+        <div class="subcard" style="border-top: 3px solid var(--cyan);">
+          <h3>แบบที่ 1: สเปก &amp; ตัวเลขชัด (Spec Fact)</h3>
+          <p>เน้นวางเป็นเนื้อหากลางคลิปแน่นๆ บอกตัวเลข เกรด ขนาด มาตรฐาน มอก. ชัดเจน</p>
+          <div class="quote-good"><em>“ด้านในของแก้วเป็นสแตนเลส SUS 316 เกรดการแพทย์ เคลือบเซรามิกแท้ ปลอดภัยไร้สาร BPA”</em></div>
+        </div>
+        <div class="subcard" style="border-top: 3px solid var(--purple);">
+          <h3>แบบที่ 2: สาธิตโชว์จะๆ ⭐ (พร้อมเปิดหัว!)</h3>
+          <p>ทำท่าโชว์ Action ทันที! พอดึงไปเปิดคลิป #9–#15 คนเลื่อนผ่านเห็นช็อตคว่ำแก้ว/เขย่าฝาตั้งแต่วิแรก หยุดดูทันที!</p>
+          <div class="quote-good"><em>“ลองใส่น้ำแล้วคว่ำตะแคงเขย่าให้ดูชัดๆ เลย กระบอกน้ำรุ่นนี้ซีลแน่น น้ำไม่รั่วไม่ซึมสักหยด”</em></div>
+        </div>
+        <div class="subcard" style="border-top: 3px solid var(--green);">
+          <h3>แบบที่ 3: ผลลัพธ์แก้ปัญหา ⭐ (พร้อมเปิดหัว!)</h3>
+          <p>แปลสเปกเป็นประโยชน์โดนใจคนซื้อ ใช้เป็นได้ทั้งประโยคเปิดหัวคลิปสไตล์รีวิวใช้จริง และเนื้อหากลางคลิป</p>
+          <div class="quote-good"><em>“จะใส่ชาไทย กาแฟ หรือน้ำอัดลมในแก้วใบนี้ รสชาติไม่เพี้ยนเลย ไม่ติดกลิ่นค้าง ล้างง่ายมาก”</em></div>
+        </div>
+      </div>
+
+      <h3 style="font-size:17px; margin-bottom:8px;">📋 ผังมาตรฐาน 6 จุดขาย × 3 แบบ (= 18 ท่อน · ห้ามพูดชื่อแบรนด์ · ห้ามพูดคำว่าตะกร้า · ห้ามขึ้นต้นด้วย “และ”)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>กลุ่มจุดขาย (Cluster)</th>
+              <th>บทบาทหลัก</th>
+              <th>แบบที่ 1 (สเปก/ตัวเลข)</th>
+              <th>แบบที่ 2 ⭐ (โชว์ Action — เปิดหัวได้!)</th>
+              <th>แบบที่ 3 ⭐ (ประโยชน์จริง — เปิดหัวได้!)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>จุดขายที่ 1</strong><br/>สเปกหลัก / ความจุ / ขนาด</td>
+              <td><span class="badge badge-gold">แกนบังคับ #1</span></td>
+              <td>บอกความจุ / ขนาด / ปริมาณชัดเจน</td>
+              <td>ถือเทียบมือ / เทียบไซส์ให้เห็นความจุจะๆ</td>
+              <td>พกใบเดียวดื่มได้ทั้งวัน / ใช้ได้นานเป็นเดือน</td>
+            </tr>
+            <tr>
+              <td><strong>จุดขายที่ 2</strong><br/>วัสดุ / เทคโนโลยีหลัก</td>
+              <td><span class="badge badge-gold">แกนบังคับ #2</span></td>
+              <td>บอกเกรดวัสดุ (SUS316 / แผงโมโน / มอก.)</td>
+              <td>เปิดฝาส่องด้านใน / ชี้เนื้องานให้ดูใกล้กล้อง</td>
+              <td>ปลอดภัย ทนทาน ไม่ขึ้นสนิม / รสชาติไม่เพี้ยน</td>
+            </tr>
+            <tr>
+              <td><strong>จุดขายที่ 3</strong><br/>ประสิทธิภาพเด่น (Performance)</td>
+              <td><span class="badge badge-purple">เปิดหัวโคตรดี</span></td>
+              <td>ตัวเลขประสิทธิภาพ (เย็น 24 ชม. / ชาร์จ 4 ชม. เต็ม)</td>
+              <td>เขย่าเสียงน้ำแข็ง / โชว์ไฟสถานะแบตสว่างเต็ม</td>
+              <td>ตั้งทิ้งไว้เช้าจรดเย็นยังเย็นเจี๊ยบ / สว่างยันเช้า</td>
+            </tr>
+            <tr>
+              <td><strong>จุดขายที่ 4</strong><br/>ลูกเล่นกลไกการใช้งาน</td>
+              <td><span class="badge badge-purple">เปิดหัวโคตรดี</span></td>
+              <td>อธิบายกลไก (ดื่ม 2 ระบบ / ฝาแม่เหล็ก / รีโมท)</td>
+              <td>กดหลอดเด้ง / แปะฝาแม่เหล็กเขย่าโชว์ไม่ร่วง</td>
+              <td>ดื่มมือเดียวตอนขับรถสะดวก / ผู้หญิงติดตั้งเองง่าย</td>
+            </tr>
+            <tr>
+              <td><strong>จุดขายที่ 5</strong><br/>การพกพา &amp; จุดซัพพอร์ต</td>
+              <td><span class="badge badge-cyan">กันซ้ำ Singleton</span></td>
+              <td>ฐานมียางรองกันลื่น / หูหิ้วเหล็ก / สายยาว 5m</td>
+              <td>วางตั้งดันโชว์ไม่ล้ม / หิ้วแกว่งโชว์ความแข็งแรง</td>
+              <td>เสียบช่องวางแก้วบนรถพอดี / พกเข้าสวนแคมป์ปิ้งลุยๆ</td>
+            </tr>
+            <tr>
+              <td><strong>จุดขายที่ 6</strong><br/>ของแถม / อุปกรณ์ในชุด / สี</td>
+              <td><span class="badge badge-green">เติมความคุ้ม</span></td>
+              <td>ในชุดให้อะไรมาครบ (พวงกุญแจ/ถุงผ้า/พุกน็อต)</td>
+              <td>กางของแถมทั้งหมดในกล่องโชว์หน้ากล้อง</td>
+              <td>ได้ครบพร้อมใช้ทันทีไม่ต้องซื้อเพิ่ม มีหลายสีสวยๆ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 5: CTA -->
+    <section class="section" id="ctas">
+      <div class="section-header">
+        <div class="section-title">
+          <span class="step-num">5</span>
+          <span>CTA ปิดท้าย: พูด 7 แบบ (~40 วินาทีจบ · กระจายครบทุกอารมณ์คลิป)</span>
+        </div>
+        <span class="badge badge-green">แต่ละแบบถูกใช้แค่ 2–3 คลิป · วางซีนสุดท้ายเท่านั้น</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>แนวการพูด CTA (7 สไตล์มาตรฐาน)</th>
+              <th>เหมาะกับคลิปแนวไหน</th>
+              <th>ประโยคต้นแบบพร้อมพูดหน้ากล้อง (มีคีย์เวิร์ดชี้ตะกร้าชัดเจน · ไม่พูดชื่อแบรนด์)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>CTA 1</strong></td>
+              <td><strong>แนวเลือกสี / ไซส์ / กลิ่น</strong><br/><span class="badge badge-cyan">Option Explorer</span></td>
+              <td>คลิปโชว์ดีไซน์ / ไลฟ์สไตล์ (คนกดดูเยอะสุด)</td>
+              <td><em>“รุ่นนี้มีให้เลือกหลายสี (หรือ 2 ไซส์) ชอบสีไหนกดเข้าไปเลือกดูในตะกร้าซ้ายมือได้เลย”</em></td>
+            </tr>
+            <tr>
+              <td><strong>CTA 2</strong></td>
+              <td><strong>แนวโปรโมชั่นจำกัดเวลา</strong><br/><span class="badge badge-gold">Flash Promo</span></td>
+              <td>คลิปเปิดด้วยความคุ้ม / ราคาช็อก</td>
+              <td><em>“ตอนนี้ในตะกร้ากำลังจัดโปรพิเศษอยู่ ก่อนปรับกลับเป็นราคาปกติ รีบกดเช็คในตะกร้าได้เลย”</em></td>
+            </tr>
+            <tr>
+              <td><strong>CTA 3</strong></td>
+              <td><strong>แนวความคุ้มครบชุด / ของแถม</strong><br/><span class="badge badge-green">Bundle Value</span></td>
+              <td>คลิปแกะกล่อง / โชว์อุปกรณ์ของแถม / 1 แถม 1</td>
+              <td><em>“ได้ครบชุดพร้อมของแถมคุ้มขนาดนี้ ใครตามหาอยู่ผมแปะพิกัดไว้ให้ที่ตะกร้าซ้ายล่างแล้ว”</em></td>
+            </tr>
+            <tr>
+              <td><strong>CTA 4</strong></td>
+              <td><strong>แนวร้านแท้ตรงปก / มีประกัน</strong><br/><span class="badge badge-purple">Trust &amp; Warranty</span></td>
+              <td>คลิปสายสเปก / เครื่องใช้ไฟฟ้า / โซลาร์เซลล์</td>
+              <td><em>“อยากได้งานตรงปกมีรับประกันดูแลหลังบ้าน กดสั่งจากพิกัดในตะกร้านี้สบายใจได้เลย”</em></td>
+            </tr>
+            <tr>
+              <td><strong>CTA 5</strong></td>
+              <td><strong>แนวพร้อมส่งจากไทย ส่งไว</strong><br/><span class="badge badge-cyan">Fast Shipping</span></td>
+              <td>คลิปของขวัญ / ของต้องรีบใช้</td>
+              <td><em>“สินค้ามีพร้อมส่งจากไทย ร้านนี้แพ็กดีจัดส่งไว ไม่ต้องรอนาน จิ้มพิกัดในตะกร้าได้เลย”</em></td>
+            </tr>
+            <tr>
+              <td><strong>CTA 6</strong></td>
+              <td><strong>แนวสีฮิตของหมดไว</strong><br/><span class="badge badge-orange">Stock Scarcity</span></td>
+              <td>คลิปสีพิเศษ / Limited Edition / รุ่นขายดี</td>
+              <td><em>“บอกเลยว่าสีขายดีสต็อกหมดไวมาก ถ้ากดดูในตะกร้าแล้วยังมีของอยู่ รีบจัดได้เลย”</em></td>
+            </tr>
+            <tr>
+              <td><strong>CTA 7</strong></td>
+              <td><strong>แนวซอฟต์เซลล์ ชวนเช็คราคา</strong><br/><span class="badge badge-green">Soft Price-Check</span></td>
+              <td>เข้าได้กับทุกคลิป ปิดนุ่มๆ ไม่ยัดเยียด</td>
+              <td><em>“ใครอยากรู้ว่าวันนี้ได้ส่วนลดเหลือเท่าไหร่ ลองจิ้มเข้าไปเช็คราคาในตะกร้าซ้ายมือก่อนได้เลย”</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 6: PRINTABLE CHEAT SHEET & CHECKLIST -->
+    <section class="section" id="cheatsheet">
+      <div class="section-header">
+        <div class="section-title">
+          <span class="step-num">6</span>
+          <span>โพยลำดับถ่ายทำจริง 3.5 – 4 นาทีจบ (Interactive Pre-Shoot Checklist)</span>
+        </div>
+        <button class="reset-btn" onclick="resetChecks()">🔄 รีเซ็ตเช็กลิสต์สำหรับสินค้าถัดไป</button>
+      </div>
+
+      <p style="color:var(--muted); margin-bottom:14px;">
+        รวมทั้งหมด <strong>33 ประโยคทองคำ</strong> (<code>8 Hooks + 18 Bodies + 7 CTAs</code>) — กดอัดรวดเดียวแค่ <strong>3.5 – 4 นาที</strong> โดยหุบปากเงียบ <code>1 วินาที</code> หลังจบทุกประโยค:
+      </p>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+        <div style="font-family:'Prompt',sans-serif; font-size:14px; font-weight:700; color:var(--gold);" id="progText">0 / 14 ข้อพร้อมถ่าย</div>
+      </div>
+
+      <div class="checklist-grid" id="checklistContainer">
+        <label class="check-item"><input type="checkbox" onchange="updateProg(this)"><span><strong>[เตรียมเฟรม &amp; แบรนด์]</strong> เว้นเหนือศีรษะ 20–25% (Y=195px) และพูดชื่อแบรนด์เฉพาะใน Hook หมวด 4 เท่านั้น</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateProg(this)"><span><strong>[Hook หมวด 1 · 2 แบบ]</strong> จี้ปัญหาของเก่าพัง / ค่าใช้จ่ายแพง (พูดจบปิดปากเงียบ 1 วิ)</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateProg(this)"><span><strong>[Hook หมวด 2 · 2 แบบ]</strong> ตัวจริงสวยกว่ารูป / ความคุ้มเกินคาด (ห้ามพูดคำว่าตะกร้า!)</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateProg(this)"><span><strong>[Hook หมวด 3 · 2 แบบ]</strong> เรียกกลุ่มคนใช้ตรงๆ 1 แบบ + มุมกล่องสวยเป็นของขวัญ 1 แบบ</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateProg(this)"><span><strong>[Hook หมวด 4 · 2 แบบ]</strong> เปิดตัวชื่อแบรนด์ + รุ่นอัปเกรดใหม่ล่าสุด (ขยับมุมถือโชว์เด่นๆ)</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateProg(this)"><span><strong>[USP ข้อ 1 · 3 แบบ]</strong> สเปกบังคับ #1 (ความจุ/ขนาด): 1.ตัวเลข · 2.เทียบมือโชว์ · 3.ประโยชน์ทั้งวัน</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateProg(this)"><span><strong>[USP ข้อ 2 · 3 แบบ]</strong> สเปกบังคับ #2 (วัสดุ 316/โมโน/มอก.): 1.เกรด · 2.เปิดด้านในโชว์ · 3.ปลอดภัย/รสไม่เพี้ยน</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateProg(this)"><span><strong>[USP ข้อ 3 · 3 แบบ]</strong> ประสิทธิภาพเด่น (เย็น 24 ชม./ชาร์จไว): พูดแบบเปิดหัวคลิปได้ (ไม่ขึ้นต้นด้วย “และ”)</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateProg(this)"><span><strong>[USP ข้อ 4 · 3 แบบ]</strong> กลไกลูกเล่น (ฝา 2 แบบ/แม่เหล็ก/คว่ำไม่รั่ว) พร้อมทำท่า Action โชว์จะๆ (ใช้เปิดคลิป #9–15!)</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateProg(this)"><span><strong>[USP ข้อ 5 · 3 แบบ]</strong> พกพา &amp; จุดรอง (หูหิ้ว/ยางรองก้น/วางบนรถ) — พูดครบ 3 แบบกันซ้ำ Singleton!</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateProg(this)"><span><strong>[USP ข้อ 6 · 3 แบบ]</strong> อุปกรณ์ในกล่อง / ของแถม / สีสัน (ห้ามเผลอต่อท้ายด้วยคำว่าพิกัดในตะกร้า!)</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateProg(this)"><span><strong>[CTA ปิดท้าย · 7 แบบ]</strong> เลือกสี · โปรจำกัดเวลา · คุ้มของแถม · ร้านแท้มีประกัน · ส่งไว · ของหมดไว · เช็คราคา</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateProg(this)"><span><strong>[เช็กคำพูด Body-Lead]</strong> ขึ้นต้นประโยค Body ด้วยนามชัดเจน เช่น “แก้วใบนี้...” / “โคมรุ่นนี้...” เผื่อดึงไปเปิดวิแรก</span></label>
+        <label class="check-item"><input type="checkbox" onchange="updateProg(this)"><span><strong>[กฎรีเทค]</strong> ถ้าลิ้นพัน → หยุด 0.8 วิ → พูด “เอาใหม่” → หยุดเงียบ 1.2 วิ → เริ่มพูดประโยคนั้นใหม่ตั้งแต่คำแรก</span></label>
+      </div>
+
+      <div class="callout callout-cyan" style="margin-top:22px;">
+        <div class="callout-icon">🚀</div>
+        <div class="callout-body">
+          <strong>สรุปเวลาถ่ายจริงสูตร <code>8 · 6×3 · 7</code> (= 33 ท่อนสะอาด):</strong><br/>
+          • ช่วง <strong>8 Hooks:</strong> ~48 วินาที (รวมหยุดหายใจ)<br/>
+          • ช่วง <strong>18 Bodies (6 ข้อ × 3 แบบ):</strong> ~1 นาที 50 วินาที (ได้ทั้งไส้ใน 15 คลิป + ตัวเปิดหัว <code>body_lead_hook</code> อีก 7 คลิป!)<br/>
+          • ช่วง <strong>7 CTAs:</strong> ~40 วินาที<br/>
+          • <strong>รวมทั้งหมด ~3 นาที 30 วินาที – 4 นาทีเท่านั้น!</strong> เหนื่อยน้อยลงครึ่งหนึ่ง ไม่มีท่อนพูดทิ้งเปล่า และออก 15 คลิปเพอร์เฟค 100%
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    function updateProg(el) {
+      if (el) {
+        el.closest('.check-item').classList.toggle('checked', el.checked);
+      }
+      const boxes = document.querySelectorAll('#checklistContainer input[type="checkbox"]');
+      const done = Array.from(boxes).filter(b => b.checked).length;
+      const pct = Math.round((done / boxes.length) * 100);
+      document.getElementById('progFill').style.width = pct + '%';
+      document.getElementById('progText').textContent = done + ' / ' + boxes.length + ' ข้อพร้อมถ่าย (' + pct + '%)';
+    }
+    function resetChecks() {
+      document.querySelectorAll('#checklistContainer input[type="checkbox"]').forEach(b => {
+        b.checked = false;
+        b.closest('.check-item').classList.remove('checked');
+      });
+      updateProg();
+    }
+  </script>
+</body>
+</html>
